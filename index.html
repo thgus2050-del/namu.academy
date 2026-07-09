@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>나무아카데미 | 뿌리부터 튼튼하게 자라는 한국어</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<style>
+  :root{
+    --forest:#1F4D3A;
+    --forest-deep:#153A2B;
+    --leaf:#4C8C6B;
+    --sprout:#9FD1A8;
+    --sprout-soft:#E4F2E4;
+    --wood:#C97A46;
+    --wood-deep:#A85E32;
+    --sun:#F2B705;
+    --cream:#FBF6EC;
+    --paper:#FFFFFF;
+    --ink:#2A2620;
+    --ink-soft:#5B564C;
+    --line:#E7E0D2;
+    --radius-lg:28px;
+    --radius-md:18px;
+    --radius-sm:12px;
+    --shadow:0 14px 34px rgba(31,77,58,0.10);
+    --shadow-sm:0 6px 16px rgba(31,77,58,0.08);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Pretendard','Noto Sans KR',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.serif{
+    font-family:'Gowun Batang','Noto Sans KR',serif;
+    font-weight:700;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  p{margin:0;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:700;letter-spacing:0.14em;
+    color:var(--leaf);text-transform:uppercase;
+  }
+  .eyebrow::before{content:"";width:18px;height:2px;background:var(--sun);display:inline-block;border-radius:2px;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:15px 28px;border-radius:999px;font-weight:700;font-size:15.5px;
+    border:none;cursor:pointer;transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--forest);color:#fff;box-shadow:0 10px 24px rgba(31,77,58,0.28);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(31,77,58,0.34);}
+  .btn-ghost{background:var(--paper);color:var(--forest);border:1.5px solid var(--line);}
+  .btn-ghost:hover{border-color:var(--leaf);transform:translateY(-2px);}
+  .btn-sun{background:var(--sun);color:var(--forest-deep);box-shadow:0 10px 22px rgba(242,183,5,0.35);}
+  .btn-sun:hover{transform:translateY(-2px);}
+
+  /* ===== HEADER ===== */
+  header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(251,246,236,0.9);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;height:78px;}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--forest);}
+  .logo-mark{width:36px;height:36px;flex-shrink:0;}
+  .nav-links{display:flex;gap:34px;align-items:center;}
+  .nav-links a{font-size:15px;font-weight:600;color:var(--ink-soft);position:relative;padding:6px 0;}
+  .nav-links a:hover{color:var(--forest);}
+  .nav-cta{display:flex;gap:10px;align-items:center;}
+  .nav-cta .btn{padding:11px 20px;font-size:14px;}
+  .burger{display:none;background:none;border:none;cursor:pointer;padding:8px;}
+
+  /* ===== HERO ===== */
+  .hero{position:relative;overflow:hidden;padding:64px 0 40px;}
+  .hero-blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;z-index:0;}
+  .blob1{width:420px;height:420px;background:var(--sprout-soft);top:-140px;right:-120px;}
+  .blob2{width:260px;height:260px;background:#FCE8CE;bottom:-80px;left:-90px;}
+  .hero-grid{
+    position:relative;z-index:1;
+    display:grid;grid-template-columns:1.05fr 0.95fr;gap:48px;align-items:center;
+  }
+  .hero h1{font-size:47px;line-height:1.32;color:var(--forest-deep);margin:18px 0 20px;}
+  .hero h1 em{font-style:normal;color:var(--wood);position:relative;}
+  .hero-sub{font-size:16.5px;line-height:1.75;color:var(--ink-soft);max-width:480px;margin-bottom:30px;}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px;}
+  .hero-stats{display:flex;gap:0;border-top:1px solid var(--line);padding-top:22px;max-width:480px;}
+  .hstat{flex:1;padding-right:14px;}
+  .hstat b{display:block;font-family:'Gowun Batang',serif;font-size:25px;color:var(--forest);}
+  .hstat span{font-size:12.5px;color:var(--ink-soft);}
+
+  .hero-art{position:relative;display:flex;justify-content:center;align-items:flex-end;}
+  .hero-art svg{width:100%;max-width:420px;height:auto;}
+
+  /* ===== TICKER / NOTICE BAR ===== */
+  .noticebar{background:var(--forest);color:#fff;}
+  .noticebar .wrap{display:flex;align-items:center;gap:16px;height:52px;}
+  .noticebar .tag{background:var(--sun);color:var(--forest-deep);font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;flex-shrink:0;}
+  .noticebar .msg{font-size:14px;font-weight:500;opacity:.95;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .noticebar .date{margin-left:auto;font-size:12.5px;opacity:.75;flex-shrink:0;}
+
+  /* ===== SECTION GENERIC ===== */
+  section{padding:88px 0;}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:44px;gap:20px;}
+  .section-head h2{font-size:33px;color:var(--forest-deep);margin-top:12px;line-height:1.4;}
+  .section-head p{color:var(--ink-soft);font-size:15px;margin-top:10px;max-width:460px;}
+
+  /* ===== QUICK MENU ===== */
+  .quickmenu{padding:0 0 90px;}
+  .qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:-64px;position:relative;z-index:5;}
+  .qcard{
+    background:var(--paper);border-radius:var(--radius-md);padding:26px 20px;
+    box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px;
+    border:1px solid var(--line);transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .qcard:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(31,77,58,0.16);}
+  .qicon{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;}
+  .qcard:nth-child(1) .qicon{background:#E4F2E4;}
+  .qcard:nth-child(2) .qicon{background:#FDECD6;}
+  .qcard:nth-child(3) .qicon{background:#FCE8E4;}
+  .qcard:nth-child(4) .qicon{background:#E7EDFB;}
+  .qcard h3{font-size:16.5px;font-family:'Noto Sans KR',sans-serif;font-weight:700;color:var(--ink);}
+  .qcard p{font-size:13px;color:var(--ink-soft);line-height:1.6;}
+
+  /* ===== GROWTH STAGES ===== */
+  .stages{background:var(--paper);}
+  .stage-track{position:relative;}
+  .stage-line{position:absolute;top:60px;left:60px;right:60px;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 16px);z-index:0;}
+  .sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;position:relative;z-index:1;}
+  .scard{
+    background:var(--cream);border-radius:var(--radius-md);padding:0 0 24px;
+    border:1px solid var(--line);overflow:hidden;transition:transform .2s ease;
+  }
+  .scard:hover{transform:translateY(-5px);}
+  .scard-top{height:120px;display:flex;align-items:center;justify-content:center;position:relative;}
+  .scard:nth-child(1) .scard-top{background:#EFE3D3;}
+  .scard:nth-child(2) .scard-top{background:#E4EFE2;}
+  .scard:nth-child(3) .scard-top{background:#DCEBDF;}
+  .scard:nth-child(4) .scard-top{background:#FBEFD8;}
+  .scard-num{
+    position:absolute;top:14px;left:16px;font-family:'Gowun Batang',serif;font-size:13px;
+    color:var(--ink-soft);background:rgba(255,255,255,0.7);padding:3px 10px;border-radius:999px;
+  }
+  .scard-body{padding:20px 22px 0;}
+  .scard-level{font-size:12px;font-weight:700;color:var(--wood-deep);letter-spacing:.04em;}
+  .scard h3{font-size:19px;margin:6px 0 10px;color:var(--forest-deep);}
+  .scard p{font-size:13.5px;color:var(--ink-soft);line-height:1.65;}
+
+  /* ===== CURRICULUM DETAIL / SPLIT ===== */
+  .split{display:grid;grid-template-columns:0.9fr 1.1fr;gap:60px;align-items:center;}
+  .split-art{background:linear-gradient(160deg,#E4F2E4,#FBF6EC);border-radius:var(--radius-lg);padding:40px;position:relative;}
+  .feature-list{display:flex;flex-direction:column;gap:22px;margin-top:26px;}
+  .feature-item{display:flex;gap:16px;align-items:flex-start;}
+  .feature-dot{width:38px;height:38px;border-radius:11px;background:var(--sprout-soft);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--forest);font-weight:800;font-size:14px;font-family:'Gowun Batang',serif;}
+  .feature-item h4{font-size:16px;margin-bottom:5px;color:var(--ink);}
+  .feature-item p{font-size:14px;color:var(--ink-soft);line-height:1.65;}
+
+  /* ===== NOTICE / TABS ===== */
+  .board{background:var(--forest-deep);color:#fff;border-radius:var(--radius-lg);padding:52px 48px;}
+  .board .section-head h2{color:#fff;}
+  .board .section-head p{color:rgba(255,255,255,0.65);}
+  .tabs{display:flex;gap:8px;margin-bottom:6px;}
+  .tab{padding:9px 18px;border-radius:999px;font-size:13.5px;font-weight:700;cursor:pointer;color:rgba(255,255,255,0.6);background:transparent;border:1px solid rgba(255,255,255,0.18);transition:.2s;}
+  .tab.active{background:var(--sun);color:var(--forest-deep);border-color:var(--sun);}
+  .notice-list{display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,0.15);margin-top:26px;}
+  .notice-row{display:flex;align-items:center;gap:18px;padding:20px 6px;border-bottom:1px solid rgba(255,255,255,0.12);}
+  .notice-row .pin{font-size:11px;font-weight:800;background:var(--wood);color:#fff;padding:4px 10px;border-radius:6px;flex-shrink:0;}
+  .notice-row .ttl{font-size:15px;font-weight:600;flex:1;}
+  .notice-row .dt{font-size:13px;color:rgba(255,255,255,0.5);flex-shrink:0;}
+
+  /* ===== GALLERY / VOICES ===== */
+  .voices-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .vcard{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-md);padding:24px;display:flex;flex-direction:column;gap:16px;}
+  .vhead{display:flex;align-items:center;gap:12px;}
+  .avatar{width:46px;height:46px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-family:'Gowun Batang',serif;font-size:16px;}
+  .vname{font-size:14.5px;font-weight:700;}
+  .vtag{font-size:11.5px;color:var(--ink-soft);}
+  .vquote{font-size:13.8px;line-height:1.7;color:var(--ink-soft);}
+  .stars{color:var(--sun);font-size:13px;letter-spacing:2px;}
+
+  /* ===== CTA BANNER ===== */
+  .ctaband{
+    background:radial-gradient(circle at 20% 20%,#2A6248,var(--forest-deep));
+    border-radius:var(--radius-lg);
+    padding:64px 56px;
+    display:flex;align-items:center;justify-content:space-between;gap:30px;
+    color:#fff;position:relative;overflow:hidden;
+  }
+  .ctaband::after{content:"";position:absolute;width:300px;height:300px;background:rgba(159,209,168,0.18);border-radius:50%;right:-100px;top:-100px;}
+  .ctaband h2{font-size:30px;line-height:1.4;color:#fff;max-width:480px;position:relative;z-index:1;}
+  .ctaband p{color:rgba(255,255,255,0.7);margin-top:12px;font-size:14.5px;position:relative;z-index:1;}
+  .cta-actions{display:flex;gap:12px;flex-shrink:0;position:relative;z-index:1;}
+
+  /* ===== FOOTER ===== */
+  footer{background:#EFE7D5;margin-top:40px;padding-top:64px;}
+  .foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px;padding-bottom:44px;border-bottom:1px solid #DED2B4;}
+  .foot-logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--forest);margin-bottom:14px;}
+  .foot-desc{font-size:13.5px;color:var(--ink-soft);line-height:1.75;max-width:280px;}
+  .foot-col h5{font-size:13.5px;font-weight:800;color:var(--forest-deep);margin-bottom:16px;letter-spacing:.02em;}
+  .foot-col a, .foot-col p{display:block;font-size:13.5px;color:var(--ink-soft);margin-bottom:10px;line-height:1.6;}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:12.5px;color:var(--ink-soft);flex-wrap:wrap;gap:10px;}
+  .foot-links{display:flex;gap:18px;}
+  .social{display:flex;gap:10px;}
+  .social a{width:34px;height:34px;border-radius:50%;background:var(--paper);display:flex;align-items:center;justify-content:center;border:1px solid var(--line);}
+
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-art{order:-1;max-width:280px;margin:0 auto;}
+    .qgrid{grid-template-columns:repeat(2,1fr);margin-top:24px;}
+    .sgrid{grid-template-columns:repeat(2,1fr);}
+    .stage-line{display:none;}
+    .split{grid-template-columns:1fr;}
+    .voices-grid{grid-template-columns:repeat(2,1fr);}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+    .nav-links{display:none;}
+    .burger{display:block;}
+    .ctaband{flex-direction:column;text-align:center;}
+  }
+  @media (max-width:600px){
+    .hero h1{font-size:32px;}
+    .qgrid{grid-template-columns:1fr;}
+    .sgrid{grid-template-columns:1fr;}
+    .voices-grid{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr;}
+    section{padding:60px 0;}
+    .section-head{flex-direction:column;align-items:flex-start;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;animation:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">
+      <svg class="logo-mark" viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="20" fill="#1F4D3A"/>
+        <path d="M20 30V17" stroke="#F2B705" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M20 22c0-4 5-5 6-9-5 0-7 3-6 9Z" fill="#9FD1A8"/>
+        <path d="M20 19c0-4-5-5-6-9 5 0 7 3 6 9Z" fill="#9FD1A8"/>
+        <path d="M14 30h12" stroke="#F2B705" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      나무아카데미
+    </div>
+    <nav class="nav-links">
+      <a href="#stages">과정소개</a>
+      <a href="#curriculum">커리큘럼</a>
+      <a href="#notice">공지사항</a>
+      <a href="#voices">학생 이야기</a>
+      <a href="#location">오시는길</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="#location" style="display:none">오시는길</a>
+      <a class="btn btn-primary" href="#cta">무료 레벨테스트</a>
+    </div>
+    <button class="burger" aria-label="메뉴 열기">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="#1F4D3A" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<div class="hero">
+  <div class="hero-blob blob1"></div>
+  <div class="hero-blob blob2"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">싱가포르 한국어 전문 학원</span>
+      <h1>뿌리부터 튼튼하게,<br>나무처럼 <em>자라는</em> 한국어</h1>
+      <p class="hero-sub">나무아카데미는 기초 문법부터 실전 회화, TOPIK 시험 대비까지 — 한 그루의 나무가 뿌리를 내리고 가지를 뻗듯, 차근차근 실력을 쌓아가는 한국어 학원입니다.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#cta">무료 레벨테스트 신청</a>
+        <a class="btn btn-ghost" href="#curriculum">커리큘럼 살펴보기</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><b>12년</b><span>한국어 교육 노하우</span></div>
+        <div class="hstat"><b>32개국</b><span>함께한 수강생 국적</span></div>
+        <div class="hstat"><b>94%</b><span>TOPIK 목표 등급 달성률</span></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 400 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="200" cy="392" rx="140" ry="16" fill="#E4DEC9"/>
+        <path d="M200 392V220" stroke="#A85E32" stroke-width="10" stroke-linecap="round"/>
+        <path d="M200 300c-30-10-46-30-52-58 26 4 46 24 52 58Z" fill="#C97A46"/>
+        <path d="M200 270c28-8 44-26 50-52-26 2-46 20-50 52Z" fill="#C97A46"/>
+        <circle cx="200" cy="150" r="90" fill="#9FD1A8"/>
+        <circle cx="130" cy="120" r="52" fill="#7EC28C"/>
+        <circle cx="270" cy="130" r="58" fill="#B7DEBC"/>
+        <circle cx="200" cy="80" r="46" fill="#E4F2E4"/>
+        <g>
+          <circle cx="150" cy="150" r="6" fill="#F2B705"/>
+          <circle cx="230" cy="110" r="5" fill="#F2B705"/>
+          <circle cx="260" cy="170" r="6" fill="#FBF6EC"/>
+          <circle cx="180" cy="190" r="5" fill="#FBF6EC"/>
+        </g>
+        <text x="200" y="245" text-anchor="middle" font-family="Gowun Batang, serif" font-size="13" fill="#1F4D3A" font-weight="700">뿌리 · 줄기 · 가지 · 잎</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<div class="noticebar">
+  <div class="wrap">
+    <span class="tag">NEW</span>
+    <span class="msg">2026년 하반기 정규반 지금 모집 중!  · TOPIK 6월 시험 대비 특강 개강</span>
+    <span class="date">2026.07.09</span>
+  </div>
+</div>
+
+<!-- ================= QUICK MENU ================= -->
+<div class="quickmenu">
+  <div class="wrap">
+    <div class="qgrid">
+      <div class="qcard">
+        <div class="qicon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 5h11a3 3 0 0 1 3 3v12H7a3 3 0 0 1-3-3V5Z" stroke="#1F4D3A" stroke-width="1.6"/><path d="M4 5v12" stroke="#1F4D3A" stroke-width="1.6"/><path d="M9 10h6M9 14h4" stroke="#1F4D3A" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+        <h3>과정 소개</h3>
+        <p>정규반부터 단기 집중반까지, 레벨별 과정을 확인하세요.</p>
+      </div>
+      <div class="qcard">
+        <div class="qicon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="15" rx="2" stroke="#A85E32" stroke-width="1.6"/><path d="M4 9h16M8 3v4M16 3v4" stroke="#A85E32" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </div>
+        <h3>시간표 확인</h3>
+        <p>오전·오후·주말반 시간표를 한눈에 확인할 수 있어요.</p>
+      </div>
+      <div class="qcard">
+        <div class="qicon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="#B4543A" stroke-width="1.6"/><path d="M9 12.5l2 2 4-4.5" stroke="#B4543A" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>무료 레벨테스트</h3>
+        <p>나에게 맞는 반을 찾아드리는 15분 온라인 테스트.</p>
+      </div>
+      <div class="qcard">
+        <div class="qicon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z" stroke="#3B5FA8" stroke-width="1.6"/><circle cx="12" cy="9.5" r="2.4" stroke="#3B5FA8" stroke-width="1.6"/></svg>
+        </div>
+        <h3>오시는 길</h3>
+        <p>170 Upper Bukit Timah, Bukit Timah Shopping Centre,  S'588179  #B2-17 (.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= GROWTH STAGES ================= -->
+<section class="stages" id="stages">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Learning Journey</span>
+        <h2>나무가 자라는 순서대로,<br>한국어 실력도 자랍니다</h2>
+      </div>
+      <p>뿌리에서 잎까지 — 나무아카데미의 4단계 커리큘럼은 실제 나무의 성장 과정을 따라 설계되었습니다.</p>
+    </div>
+    <div class="stage-track">
+      <div class="stage-line"></div>
+      <div class="sgrid">
+        <div class="scard">
+          <div class="scard-top">
+            <svg width="46" height="46" viewBox="0 0 46 46" fill="none"><path d="M23 6v20" stroke="#A85E32" stroke-width="3" stroke-linecap="round"/><path d="M23 24c-6 2-9 6-10 12 6-1 10-5 10-12Z" fill="#8B5A32"/><path d="M23 20c6 1 9 5 10 11-6-1-9-5-10-11Z" fill="#8B5A32"/></svg>
+            <span class="scard-num">01</span>
+          </div>
+          <div class="scard-body">
+            <span class="scard-level">뿌리 단계 · TOPIK 1–2</span>
+            <h3>초급, 기초를 다지다</h3>
+            <p>한글 자모부터 기본 문형까지, 흔들리지 않을 기초 문법과 발음을 다집니다.</p>
+          </div>
+        </div>
+        <div class="scard">
+          <div class="scard-top">
+            <svg width="46" height="46" viewBox="0 0 46 46" fill="none"><path d="M23 6v34" stroke="#5C8A5F" stroke-width="3" stroke-linecap="round"/><path d="M23 16c-8 2-11 8-11 14 8-2 11-8 11-14Z" fill="#7EC28C"/></svg>
+            <span class="scard-num">02</span>
+          </div>
+          <div class="scard-body">
+            <span class="scard-level">줄기 단계 · TOPIK 3–4</span>
+            <h3>중급, 문장을 넓히다</h3>
+            <p>일상 대화와 짧은 글쓰기로 자연스러운 문장 구조와 표현력을 키웁니다.</p>
+          </div>
+        </div>
+        <div class="scard">
+          <div class="scard-top">
+            <svg width="46" height="46" viewBox="0 0 46 46" fill="none"><circle cx="23" cy="20" r="14" fill="#9FD1A8"/><path d="M23 34v6" stroke="#5C8A5F" stroke-width="3" stroke-linecap="round"/></svg>
+            <span class="scard-num">03</span>
+          </div>
+          <div class="scard-body">
+            <span class="scard-level">가지 단계 · TOPIK 5–6</span>
+            <h3>고급, 주제로 뻗어가다</h3>
+            <p>사회·시사 주제 토론과 논리적인 작문으로 표현의 폭을 확장합니다.</p>
+          </div>
+        </div>
+        <div class="scard">
+          <div class="scard-top">
+            <svg width="46" height="46" viewBox="0 0 46 46" fill="none"><circle cx="23" cy="18" r="15" fill="#F2B705" opacity="0.85"/><circle cx="14" cy="26" r="6" fill="#E68A2E"/><circle cx="32" cy="27" r="6" fill="#E68A2E"/></svg>
+            <span class="scard-num">04</span>
+          </div>
+          <div class="scard-body">
+            <span class="scard-level">열매 단계 · 실전 활용</span>
+            <h3>실전, 삶 속에 쓰다</h3>
+            <p>취업 면접, 대학 진학, 실생활 등 목표에 맞춘 맞춤형 실전 트레이닝.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CURRICULUM DETAIL ================= -->
+<section id="curriculum">
+  <div class="wrap split">
+    <div class="split-art">
+      <svg viewBox="0 0 360 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="40" width="200" height="130" rx="16" fill="#FFFFFF" stroke="#E7E0D2"/>
+        <rect x="40" y="60" width="90" height="10" rx="5" fill="#9FD1A8"/>
+        <rect x="40" y="82" width="140" height="8" rx="4" fill="#E4DEC9"/>
+        <rect x="40" y="98" width="120" height="8" rx="4" fill="#E4DEC9"/>
+        <rect x="40" y="114" width="130" height="8" rx="4" fill="#E4DEC9"/>
+        <circle cx="180" cy="150" r="14" fill="#F2B705"/>
+        <path d="M174 150l4 4 8-8" stroke="#1F4D3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="120" y="150" width="220" height="140" rx="16" fill="#1F4D3A"/>
+        <circle cx="240" cy="220" r="46" fill="#3E735A"/>
+        <path d="M225 220l11 11 20-24" stroke="#F2B705" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="140" y="260" width="90" height="9" rx="4" fill="rgba(255,255,255,0.4)"/>
+        <rect x="140" y="277" width="60" height="9" rx="4" fill="rgba(255,255,255,0.25)"/>
+      </svg>
+    </div>
+    <div>
+      <span class="eyebrow">Curriculum</span>
+      <h2 style="font-size:32px;color:var(--forest-deep);margin-top:12px;line-height:1.4;">교재가 아니라,<br>말할 수 있는 한국어를 가르칩니다</h2>
+      <p style="font-size:15.5px;color:var(--ink-soft);line-height:1.75;margin-top:16px;max-width:480px;">모든 수업은 원어민 교사와 소수 정예(최대 8인) 그룹으로 진행되며, 매주 실전 회화 세션과 개인 피드백이 함께 제공됩니다.</p>
+      <div class="feature-list">
+        <div class="feature-item">
+          <div class="feature-dot">1</div>
+          <div><h4>소수 정예 그룹 수업</h4><p>반별 최대 8인, 발화 기회가 많은 밀도 높은 수업 구성.</p></div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-dot">2</div>
+          <div><h4>주 1회 1:1 코칭</h4><p>발음, 작문, 취약 문법을 개별적으로 점검하는 코칭 시간.</p></div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-dot">3</div>
+          <div><h4>TOPIK 전담 대비반</h4><p>기출 분석 기반의 모의고사와 등급별 맞춤 전략 제공.</p></div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-dot">4</div>
+          <div><h4>문화 체험 프로그램</h4><p>한 달에 한 번, 교실 밖에서 배우는 살아있는 한국어.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NOTICE BOARD ================= -->
+<section id="notice">
+  <div class="wrap">
+    <div class="board">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" style="color:var(--sun);">Notice</span>
+          <h2>소식을 전해드립니다</h2>
+        </div>
+        <div class="tabs">
+          <div class="tab active" data-tab="all">전체</div>
+          <div class="tab" data-tab="class">수업안내</div>
+          <div class="tab" data-tab="event">이벤트</div>
+        </div>
+      </div>
+      <div class="notice-list">
+        <div class="notice-row"><span class="pin">NEW</span><span class="ttl">2026년 하반기 정규반 모집 안내</span><span class="dt">2026.07.08</span></div>
+        <div class="notice-row"><span class="pin">이벤트</span><span class="ttl">여름 특강 얼리버드 할인 (~7.20)</span><span class="dt">2026.07.05</span></div>
+        <div class="notice-row"><span class="pin">수업</span><span class="ttl">TOPIK 6월 시험 대비반 개강 안내</span><span class="dt">2026.06.28</span></div>
+        <div class="notice-row"><span class="pin">공지</span><span class="ttl">나무 아카데미 지하 2층 이전 안내</span><span class="dt">2026.06.15</span></div>
+        <div class="notice-row"><span class="pin">수업</span><span class="ttl">7월 문화체험 프로그램: 한국어 체험</span><span class="dt">2026.06.02</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VOICES ================= -->
+<section id="voices">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Student Voices</span>
+        <h2>먼저 자라본 나무들의 이야기</h2>
+      </div>
+      <p>온 수강생들이 나무아카데미와 함께 한국어 실력을 키워가고 있어요.</p>
+    </div>
+    <div class="voices-grid">
+      <div class="vcard">
+        <div class="vhead">
+          <div class="avatar" style="background:#7EC28C;">M</div>
+          <div><div class="vname">Mei · 한국</div><div class="vtag">중급반 · 8개월차</div></div>
+        </div>
+        <div class="stars">★★★★★</div>
+        <p class="vquote">소수 정예라 매 수업 말할 기회가 정말 많았어요.</p>
+      </div>
+      <div class="vcard">
+        <div class="vhead">
+          <div class="avatar" style="background:#C97A46;">D</div>
+          <div><div class="vname">David · 한국</div><div class="vtag">고급반 · 1년차</div></div>
+        </div>
+        <div class="stars">★★★★★</div>
+        <p class="vquote">1:1 코칭 덕분에 제 약점이었던 존댓말 표현이 훨씬 자연스러워졌습니다.</p>
+      </div>
+      <div class="vcard">
+        <div class="vhead">
+          <div class="avatar" style="background:#3B5FA8;">A</div>
+          <div><div class="vname">Anh · 싱가포르</div><div class="vtag">초급반 · 4개월차</div></div>
+        </div>
+        <div class="stars">★★★★★</div>
+        <p class="vquote">뿌리 단계 수업이 정말 탄탄해서 한글을 두려워하지 않게 됐어요.</p>
+      </div>
+      <div class="vcard">
+        <div class="vhead">
+          <div class="avatar" style="background:#B4543A;">S</div>
+          <div><div class="vname">Sana · 한국</div><div class="vtag">실전반</div></div>
+        </div>
+        <div class="stars">★★★★★</div>
+        <p class="vquote">한국어 책을 읽을 수 있게 되었어요!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section id="cta">
+  <div class="wrap">
+    <div class="ctaband">
+      <div>
+        <h2>지금, 당신의 한국어 나무를<br>심어보세요</h2>
+        <p>15분 무료 레벨테스트로 나에게 꼭 맞는 반을 찾아드립니다.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-sun" href="#">무료 레벨테스트 신청</a>
+        <a class="btn btn-ghost" style="background:transparent;color:#fff;border-color:rgba(255,255,255,0.35);" href="tel:0212345678">전화 상담 02-1234-5678</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer id="location">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo">
+          <svg width="30" height="30" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="20" fill="#1F4D3A"/><path d="M20 30V17" stroke="#F2B705" stroke-width="2.4" stroke-linecap="round"/><path d="M20 22c0-4 5-5 6-9-5 0-7 3-6 9Z" fill="#9FD1A8"/><path d="M20 19c0-4-5-5-6-9 5 0 7 3 6 9Z" fill="#9FD1A8"/></svg>
+          나무아카데미
+        </div>
+        <p class="foot-desc">외국인 부터 한국 아이들까지! 한국어 전문 학원, 나무아카데미입니다. 뿌리부터 튼튼하게, 실력이 자연스럽게 자라나는 수업을 만듭니다.</p>
+        <div class="social" style="margin-top:18px;">
+          <a href="#" aria-label="인스타그램"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="#5B564C" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="#5B564C" stroke-width="1.6"/><circle cx="17.5" cy="6.5" r="1" fill="#5B564C"/></svg></a>
+          <a href="#" aria-label="유튜브"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="3" y="6" width="18" height="12" rx="4" stroke="#5B564C" stroke-width="1.6"/><path d="M11 10l4 2-4 2v-4Z" fill="#5B564C"/></svg></a>
+          <a href="#" aria-label="블로그"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 4h16v16H4V4Z" stroke="#5B564C" stroke-width="1.6"/><path d="M8 9h8M8 13h5" stroke="#5B564C" stroke-width="1.6" stroke-linecap="round"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h5>캠퍼스 안내</h5>
+        <p>170 Upper Bukit Timah<br>Bukit Timah Shopping Centre,  S'588179 지하 2층</p>
+      </div>
+      <div class="foot-col">
+        <h5>상담 문의</h5>
+        <p>왓챕 9712 0563 </p>
+        <p>카카오톡 namuh9792</p>
+        <p>운영시간 평일 09:00–20:00</p>
+      </div>
+      <div class="foot-col">
+        <h5>바로가기</h5>
+        <a href="#stages">과정소개</a>
+        <a href="#curriculum">커리큘럼</a>
+        <a href="#notice">공지사항</a>
+        <a href="#voices">수강생 이야기</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>ⓒ 2026 NAMU ACADEMY. All rights reserved.</span>
+      <div class="foot-links">
+        <a href="#">개인정보처리방침</a>
+        <a href="#">이용약관</a>
+        <a href="#">사업자정보</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.tab').forEach(tab=>{
+    tab.addEventListener('click',()=>{
+      document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
